@@ -1,0 +1,30 @@
+import os
+import matplotlib.pyplot as plt
+
+
+def load_data():
+    students = {}
+    with open('data/students.txt') as f:
+        for line in f:
+            parts = line.strip().split(maxsplit=1)
+            if len(parts) == 2:
+                students[parts[1]] = parts[0]
+
+    assignments = {}
+    with open('data/assignments.txt') as f:
+        for line in f:
+            parts = line.strip().split()
+            if len(parts) >= 3:
+                assignments[" ".join(parts[2:])] = (parts[0], float(parts[1]))
+
+    submissions = []
+    for fn in os.listdir('data/submissions'):
+        fp = os.path.join('data/submissions', fn)
+        if os.path.isfile(fp):
+            with open(fp) as f:
+                parts = f.read().strip().split()
+                if len(parts) >= 3:
+                    submissions.append((parts[0], parts[1], float(parts[2])))
+
+    return students, assignments, submissions
+
