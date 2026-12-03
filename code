@@ -74,3 +74,5 @@ def main():
             plt.hist(scores, bins=[50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100])
             plt.show()
 
+if __name__ == '__main__':
+    main()
