@@ -28,3 +28,49 @@ def load_data():
 
     return students, assignments, submissions
 
+
+def main():
+    print("1. Student grade ")
+    print("2. Assignment statistics ")
+    print("3. Assignment graph  ")
+    user = input("Enter your selection: ").strip()
+
+    load_data() = students, assignments, submissions
+
+    if user == '1':
+        name = input("What is the student's name: ").strip()
+        if name not in students:
+            print("Student not found")
+            return
+        sid = students[name]
+        pts = {v[0]: v[1] for v in assignments.values()}
+        earned = sum(pts[sub[1]] * (sub[2] / 100) for sub in submissions if sub[0] == sid)
+        print(f"{round((earned / 1000) * 100)}%")
+
+    elif user == '2':
+        name = input("What is the assignment name: ").strip()
+        if name not in assignments:
+            print("Assignment not found")
+            return
+        aid = assignments[name][0]
+        scores = [sub[2] for sub in submissions if sub[1] == aid]
+
+        if scores:
+            print(f"Min: {round(min(scores))}%")
+            print(f"Avg: {round(sum(scores) / len(scores))}%")
+            print(f"Max: {round(max(scores))}%")
+
+    elif user == '3':
+        name = input("What is the assignment name: ").strip()
+
+        if name not in assignments:
+            print("Assignment not found")
+            return
+
+        aid = assignments[name][0]
+        scores = [sub[2] for sub in submissions if sub[1] == aid]
+
+        if scores:
+            plt.hist(scores, bins=[50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100])
+            plt.show()
+
